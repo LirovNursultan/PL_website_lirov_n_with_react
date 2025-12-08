@@ -8,14 +8,18 @@ import './App.css';
 function App() {
   return (
     <Router>
-      <div className="App" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div className="App" style={{ 
+        minHeight: '100vh', 
+        display: 'flex', 
+        flexDirection: 'column' 
+      }}>
         <Navbar />
-        <div style={{ flex: 1 }}>
+        <main style={{ flex: 1 }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/mission/:id" element={<MissionDetail />} />
           </Routes>
-        </div>
+        </main>
         <Footer />
       </div>
     </Router>
