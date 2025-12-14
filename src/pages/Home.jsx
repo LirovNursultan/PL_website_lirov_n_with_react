@@ -4,7 +4,6 @@ import { missions } from '../data/missions';
 const Home = () => {
   return (
     <div>
-      {/* Hero секция */}
       <div style={{ 
         textAlign: 'center', 
         padding: '4rem 2rem 2rem',
@@ -83,12 +82,12 @@ const Home = () => {
         }}>
           <div>
             <p style={{ lineHeight: '1.7', fontSize: '1.1rem', marginBottom: '1rem' }}>
-              This interactive website showcases the most significant space missions in human history. 
-              Built with React.js, it features a modern UI with glass morphism effects and smooth animations.
+                An educational React.js application exploring space exploration milestones. 
+              Features include dynamic routing, responsive design, and interactive UI components.
             </p>
             <p style={{ lineHeight: '1.7', fontSize: '1.1rem' }}>
-              The project demonstrates key web development concepts including component-based architecture, 
-              routing, state management, and responsive design.
+                Developed as a practical demonstration of modern web development techniques 
+              and React ecosystem implementation.
             </p>
           </div>
           <div style={{
