@@ -1,5 +1,36 @@
+import { Link, useNavigate } from 'react-router-dom';
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const navigate = useNavigate();
+  const handleFooterLinkClick = (target) => {
+    if (window.location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        if (target) scrollToSection(target);
+      }, 100);
+    } else {
+      if (target) scrollToSection(target);
+    }
+  };
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const linkButtonStyle = {
+    color: '#ccc',
+    textDecoration: 'none',
+    transition: 'color 0.3s ease',
+    background: 'none',
+    border: 'none',
+    padding: 0,
+    font: 'inherit',
+    cursor: 'pointer',
+    textAlign: 'left'
+  };
 
   return (
     <footer className="footer" id="contact">
@@ -39,24 +70,39 @@ const Footer = () => {
         <div>
           <h4 style={{ color: '#fff', marginBottom: '1rem' }}>Quick Links</h4>
           <ul style={{ listStyle: 'none', padding: 0 }}>
-            {['Home', 'All Missions', 'About Project', 'GitHub'].map((item, index) => (
+            {[
+              { label: 'Home', target: null }, 
+              { label: 'All Missions', target: 'missions' },
+              { label: 'About Project', target: 'about' },
+              { label: 'GitHub', isExternal: true, url: 'https://github.com/LirovNursultan' }
+            ].map((item, index) => (
               <li key={index} style={{ marginBottom: '0.5rem' }}>
-                <a 
-                  href="#" 
-                  style={{
-                    color: '#ccc',
-                    textDecoration: 'none',
-                    transition: 'color 0.3s ease'
-                  }}
-                  onMouseOver={(e) => e.target.style.color = '#00d2ff'}
-                  onMouseOut={(e) => e.target.style.color = '#ccc'}
-                >
-                  → {item}
-                </a>
+                {item.isExternal ? (
+                  <a 
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ ...linkButtonStyle, color: '#00d2ff' }}
+                    onMouseOver={(e) => e.target.style.color = '#3a7bd5'}
+                    onMouseOut={(e) => e.target.style.color = '#00d2ff'}
+                  >
+                    → {item.label}
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => handleFooterLinkClick(item.target)}
+                    style={linkButtonStyle}
+                    onMouseOver={(e) => e.target.style.color = '#00d2ff'}
+                    onMouseOut={(e) => e.target.style.color = '#ccc'}
+                  >
+                    → {item.label}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
         </div>
+
 
         {/* Контактная информация */}
         <div>

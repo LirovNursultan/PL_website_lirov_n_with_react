@@ -1,7 +1,8 @@
-// ЗАМЕНИ ВЕСЬ Navbar.jsx НА ЭТОТ КОД
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext'; 
 
 const Navbar = () => {
+  const { user, logout } = useAuth(); // Получаем данные пользователя и функцию выхода
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -83,8 +84,62 @@ const Navbar = () => {
             onMouseOver={(e) => e.target.style.background = 'rgba(0, 210, 255, 0.3)'}
             onMouseOut={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
           >
-            Space Food CRUD
+            Space Food
           </Link>
+          
+          
+          {user ? (
+            // Если пользователь авторизован - показываем Profile и Logout
+            <>
+              <Link 
+                to="/profile"
+                style={navLinkStyle}
+                onMouseOver={(e) => e.target.style.background = 'rgba(0, 210, 255, 0.3)'}
+                onMouseOut={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
+              >
+                👨‍🚀 Profile
+              </Link>
+              <button 
+                onClick={() => {
+                  logout();
+                  window.location.href = '/';
+                }}
+                style={navLinkStyle}
+                onMouseOver={(e) => e.target.style.background = 'rgba(239, 68, 68, 0.3)'}
+                onMouseOut={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link 
+                to="/register"
+                style={navLinkStyle}
+                onMouseOver={(e) => e.target.style.background = 'rgba(0, 210, 255, 0.3)'}
+                onMouseOut={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
+              >
+                Register
+              </Link>
+              <Link 
+                to="/api-data"
+                style={navLinkStyle}
+                onMouseOver={(e) => e.target.style.background = 'rgba(0, 210, 255, 0.3)'}
+                onMouseOut={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
+              >
+                API Data
+              </Link>              
+              <Link 
+                to="/login"
+                style={navLinkStyle}
+                onMouseOver={(e) => e.target.style.background = 'rgba(0, 210, 255, 0.3)'}
+                onMouseOut={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.1)'}
+              >
+                Login
+              </Link>
+
+            </>
+          )}
           
           <button 
             onClick={() => scrollToSection('contact')}
